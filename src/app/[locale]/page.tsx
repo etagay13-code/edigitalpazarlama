@@ -104,7 +104,7 @@ export default async function HomePage({
       <section className="relative pb-4 pt-2 sm:pb-8">
         <div className="container-x">
           <Reveal>
-            <DashboardMockup dict={t.dashboard} />
+            <DashboardMockup dict={t.dashboard} locale={locale} />
           </Reveal>
         </div>
       </section>

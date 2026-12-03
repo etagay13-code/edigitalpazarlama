@@ -76,6 +76,7 @@ export async function getBrand(locale: Locale = DEFAULT_LOCALE) {
         searchConsole: cleanVerification(s.search_console_verification),
         hotjar: s.hotjar_site_id,
         clarity: s.microsoft_clarity_id,
+        metaPixel: s.meta_pixel_id ?? null,
       },
     };
   } catch {
@@ -91,6 +92,7 @@ export async function getBrand(locale: Locale = DEFAULT_LOCALE) {
         searchConsole: null,
         hotjar: null,
         clarity: null,
+        metaPixel: null,
       },
     };
   }

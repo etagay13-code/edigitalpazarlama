@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Send } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
-import { track } from "@/lib/analytics";
+import { metaPayload, newEventId, track } from "@/lib/analytics";
 
 type FormState = {
   name: string;
@@ -75,10 +75,11 @@ export function ContactForm({
     setSubmitting(true);
     track({ event: "form_start", form: "contact", locale });
     try {
+      const eventId = newEventId();
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, website2: trap, locale }),
+        body: JSON.stringify({ ...form, website2: trap, locale, meta: metaPayload(eventId) }),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { code?: string };
@@ -90,7 +91,7 @@ export function ContactForm({
         throw new Error((data.code && byCode[data.code]) || dict.errSubmit);
       }
       // Asıl dönüşüm olayı — GA4'te "generate_lead" olarak işaretlenmeli.
-      track({ event: "generate_lead", form: "contact", service: form.service, locale });
+      track({ event: "generate_lead", form: "contact", service: form.service, locale, event_id: eventId });
       setSuccess(true);
       setForm(initial);
     } catch (err) {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
-import { track } from "@/lib/analytics";
+import { metaPayload, newEventId, track } from "@/lib/analytics";
 import { localizeHref } from "@/i18n/routes";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
@@ -83,11 +83,13 @@ export function AuditForm({ locale, dict }: { locale: Locale; dict: Dict["audit"
     }
     setSending(true);
     try {
+      const eventId = newEventId();
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           formType: "audit",
+          meta: metaPayload(eventId),
           website2: trap,
           name: form.name,
           email: form.email,
@@ -106,7 +108,7 @@ export function AuditForm({ locale, dict }: { locale: Locale; dict: Dict["audit"
         }),
       });
       if (!res.ok) throw new Error();
-      track({ event: "generate_lead", form: "audit", service: form.sector, locale });
+      track({ event: "generate_lead", form: "audit", service: form.sector, locale, event_id: eventId });
       router.push(localizeHref(locale, "/tesekkurler"));
     } catch {
       setError(dict.errSubmit);

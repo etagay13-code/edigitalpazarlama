@@ -174,6 +174,25 @@ export function IntegrationsForm({
         />
       </Section>
 
+      {/* Meta Pixel */}
+      <Section
+        icon={<Flame className="h-5 w-5 text-violet-300" />}
+        title="Meta Pixel"
+        description="Yalnızca ziyaretçi çerez banner'ında 'Marketing'i onaylarsa yüklenir. Form gönderimi Lead, telefon/WhatsApp tıklaması Contact olarak gider."
+        link={{
+          label: "Meta → Events Manager",
+          url: "https://business.facebook.com/events_manager2",
+        }}
+      >
+        <Field
+          label="Pixel ID"
+          name="meta_pixel_id"
+          defaultValue={settings.meta_pixel_id ?? ""}
+          placeholder="1234567890123456"
+          monospace
+        />
+      </Section>
+
       {/* Resend / Mail */}
       <Section
         icon={<Mail className="h-5 w-5 text-violet-300" />}

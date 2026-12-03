@@ -45,7 +45,7 @@ export function MapEmbed({
       <p className="max-w-sm text-sm leading-relaxed text-white/60">{dict.text}</p>
       <button
         type="button"
-        onClick={() => saveConsent({ stats: !!readConsent()?.stats, media: true })}
+        onClick={() => saveConsent({ stats: !!readConsent()?.stats, media: true, marketing: !!readConsent()?.marketing })}
         className="rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.12]"
       >
         {dict.button}

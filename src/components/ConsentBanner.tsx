@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Cookie } from "lucide-react";
-import { CONSENT_OPEN, readConsent, saveConsent } from "@/lib/consent";
+import { CONSENT_OPEN, readConsent, saveConsent, type ConsentChoice } from "@/lib/consent";
 import { localizeHref } from "@/i18n/routes";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
@@ -15,6 +15,7 @@ export function ConsentBanner({ locale, dict }: { locale: Locale; dict: Dict["co
   const [details, setDetails] = useState(false);
   const [stats, setStats] = useState(false);
   const [media, setMedia] = useState(false);
+  const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
     const c = readConsent();
@@ -23,6 +24,7 @@ export function ConsentBanner({ locale, dict }: { locale: Locale; dict: Dict["co
       const cur = readConsent();
       setStats(!!cur?.stats);
       setMedia(!!cur?.media);
+      setMarketing(!!cur?.marketing);
       setDetails(true);
       setOpen(true);
     };
@@ -32,7 +34,7 @@ export function ConsentBanner({ locale, dict }: { locale: Locale; dict: Dict["co
 
   if (!open) return null;
 
-  const decide = (choice: { stats: boolean; media: boolean }) => {
+  const decide = (choice: ConsentChoice) => {
     saveConsent(choice);
     setOpen(false);
   };
@@ -96,20 +98,32 @@ export function ConsentBanner({ locale, dict }: { locale: Locale; dict: Dict["co
               <span className="block text-xs text-white/50">{dict.mediaDesc}</span>
             </span>
           </label>
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
+            <input
+              type="checkbox"
+              checked={marketing}
+              onChange={(e) => setMarketing(e.target.checked)}
+              className="mt-1 accent-violet-500"
+            />
+            <span>
+              <span className="font-medium text-white">{dict.marketing}</span>
+              <span className="block text-xs text-white/50">{dict.marketingDesc}</span>
+            </span>
+          </label>
         </div>
       )}
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => decide({ stats: false, media: false })}
+          onClick={() => decide({ stats: false, media: false, marketing: false })}
           className={`${btn} border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.12]`}
         >
           {dict.reject}
         </button>
         <button
           type="button"
-          onClick={() => decide({ stats: true, media: true })}
+          onClick={() => decide({ stats: true, media: true, marketing: true })}
           className={`${btn} border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.12]`}
         >
           {dict.accept}
@@ -117,7 +131,7 @@ export function ConsentBanner({ locale, dict }: { locale: Locale; dict: Dict["co
         {details ? (
           <button
             type="button"
-            onClick={() => decide({ stats, media })}
+            onClick={() => decide({ stats, media, marketing })}
             className={`${btn} border-violet-400/40 bg-violet-500/20 text-white hover:bg-violet-500/30`}
           >
             {dict.save}

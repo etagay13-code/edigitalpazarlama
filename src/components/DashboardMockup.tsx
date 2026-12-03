@@ -1,14 +1,25 @@
 import { TrendingUp, ArrowUpRight } from "lucide-react";
 import type { Dict } from "@/i18n/dictionaries";
+import type { Locale } from "@/i18n/config";
+
+// Türkçe dışındaki dillerde ₺ göstermek yurt dışı ziyaretçiye "bize göre değil"
+// mesajı veriyor; örnek rakamlar dile göre para birimiyle gösterilir.
+const MONEY: Record<Locale, { revenue: string; cpa: string }> = {
+  tr: { revenue: "₺1.1M", cpa: "₺178" },
+  en: { revenue: "€86K", cpa: "€24" },
+  de: { revenue: "86K €", cpa: "24 €" },
+  ru: { revenue: "€86K", cpa: "€24" },
+};
 
 // Hero altında "gerçek ürün" hissi veren dekoratif kampanya paneli.
 // Çoğunlukla görsel; etiketler dile göre dict.dashboard'dan gelir.
-export function DashboardMockup({ dict }: { dict: Dict["dashboard"] }) {
+export function DashboardMockup({ dict, locale }: { dict: Dict["dashboard"]; locale: Locale }) {
+  const money = MONEY[locale];
   const kpis = [
-    { label: dict.revenue, value: "₺1.1M", delta: "+38%" },
+    { label: dict.revenue, value: money.revenue, delta: "+38%" },
     { label: dict.roas, value: "4.8x", delta: "+0.9" },
     { label: dict.conversions, value: "6.4K", delta: "+24%" },
-    { label: dict.cpa, value: "₺178", delta: "−32%" },
+    { label: dict.cpa, value: money.cpa, delta: "−32%" },
   ];
   const channels = [
     { name: "Meta Ads", pct: 82 },

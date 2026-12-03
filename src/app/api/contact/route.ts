@@ -4,6 +4,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { createServiceClient } from "@/lib/supabase/server";
+import { sendMetaLead } from "@/lib/meta-capi";
 import { isLocale, type Locale } from "@/i18n/config";
 import { localizeHref } from "@/i18n/routes";
 import {
@@ -73,6 +74,19 @@ export async function POST(req: Request) {
       service,
       message,
       payload,
+    });
+
+    // 3) Meta Conversions API (yalnızca Marketing onayı + token varsa).
+    const { data: st } = await supabase.from("site_settings").select("meta_pixel_id").eq("id", 1).maybeSingle();
+    await sendMetaLead({
+      pixelId: st?.meta_pixel_id,
+      meta: body.meta,
+      email,
+      phone,
+      name,
+      formType,
+      ip: req.headers.get("x-forwarded-for"),
+      userAgent: req.headers.get("user-agent"),
     });
 
     return NextResponse.json({ ok: true });

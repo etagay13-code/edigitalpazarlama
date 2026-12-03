@@ -94,6 +94,7 @@ export default async function RootLayout({
             ga4: b.integrations.ga4,
             clarity: b.integrations.clarity,
             hotjar: b.integrations.hotjar,
+            metaPixel: b.integrations.metaPixel,
           }}
         />
       </body>

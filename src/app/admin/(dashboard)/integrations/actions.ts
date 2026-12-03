@@ -35,6 +35,7 @@ export async function saveIntegrations(formData: FormData): Promise<{
     ),
     hotjar_site_id: trimOrNull(formData.get("hotjar_site_id")),
     microsoft_clarity_id: trimOrNull(formData.get("microsoft_clarity_id")),
+    meta_pixel_id: trimOrNull(formData.get("meta_pixel_id")),
     updated_by: user.id,
   };
 

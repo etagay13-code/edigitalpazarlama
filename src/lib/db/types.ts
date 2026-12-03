@@ -58,6 +58,7 @@ export type Database = {
           search_console_verification: string | null;
           hotjar_site_id: string | null;
           microsoft_clarity_id: string | null;
+          meta_pixel_id: string | null;
           contact_form_to_email: string | null;
           updated_at: string;
           updated_by: string | null;

@@ -16,7 +16,7 @@ export const LEGAL = {
   country: { tr: "Türkiye", en: "Türkiye", de: "Türkei", ru: "Турция" },
   // Vergi dairesi + vergi numarası (varsa)
   taxId: "",
-  updated: "2026-09-24",
+  updated: "2026-12-03",
 };
 
 type Brand = { name: string; email: string; phone: string };
@@ -252,15 +252,17 @@ export function getPrivacy(locale: Locale, b: Brand): LegalDoc {
           h: "8. Cookies und lokale Speicherung",
           p: [
             "Technisch notwendige Informationen legen wir im lokalen Speicher Ihres Browsers ab, z. B. Ihre Cookie-Auswahl, ob Sie das Chat-Fenster bereits gesehen oder den Hinweis auf das kostenlose Audit geschlossen haben. Grundlage ist § 25 Abs. 2 TDDDG.",
-            "Beim ersten Besuch fragen wir über ein Banner nach Ihrer Einwilligung. Statistik-Tools (Abschnitt 9) und externe Medien (Abschnitt 10) werden erst geladen, wenn Sie zustimmen (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ am Seitenende ändern oder widerrufen.",
+            "Beim ersten Besuch fragen wir über ein Banner nach Ihrer Einwilligung. Statistik- und Marketing-Tools (Abschnitt 9) sowie externe Medien (Abschnitt 10) werden erst geladen, wenn Sie zustimmen (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ am Seitenende ändern oder widerrufen.",
           ],
         },
         {
-          h: "9. Google Tag Manager und Google Analytics 4",
+          h: "9. Google Tag Manager, Google Analytics 4, Google Ads und Meta-Pixel",
           p: [
             `Wir nutzen den Google Tag Manager, um Analyse-Werkzeuge zu verwalten, sowie Google Analytics 4 zur statistischen Auswertung der Website-Nutzung. Anbieter ist ${GOOGLE_IE}.`,
             "Google Analytics verarbeitet u. a. aufgerufene Seiten, Verweildauer, ungefähren Standort, Geräte- und Browserinformationen sowie Interaktionen wie Klicks auf Kontakt-Buttons. IP-Adressen werden in der EU gekürzt. Eine Übermittlung in die USA ist möglich; Google ist unter dem EU-US Data Privacy Framework zertifiziert.",
             "Die Verarbeitung erfolgt nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Die Daten werden nach Ablauf der in Google Analytics eingestellten Aufbewahrungsfrist (höchstens 14 Monate) gelöscht.",
+            `Nur wenn Sie in der Kategorie „Marketing“ einwilligen, nutzen wir zusätzlich das Meta-Pixel (${META_IE}) und die Conversion-Messung von Google Ads (${GOOGLE_IE}). Damit messen wir, ob ein Besuch über eine unserer Anzeigen auf Instagram, Facebook oder Google zustande kam und zu einer Anfrage geführt hat, und können Personen, die unsere Website besucht haben, erneut Anzeigen zeigen. Dabei werden Cookies (z. B. _fbp, _gcl) gesetzt sowie Ihre IP-Adresse, Browser-Informationen und die besuchten Seiten an Meta bzw. Google übermittelt.`,
+            "Senden Sie mit erteilter Marketing-Einwilligung ein Formular ab, übermitteln wir zusätzlich Ihre E-Mail-Adresse, Telefonnummer und Ihren Namen ausschließlich als SHA-256-Hashwert serverseitig an Meta (Conversions API), damit die Anfrage der richtigen Anzeige zugeordnet werden kann. Meta und Google sind unter dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit über „Cookie-Einstellungen“ widerrufen können.",
           ],
         },
         {
@@ -378,15 +380,17 @@ export function getPrivacy(locale: Locale, b: Brand): LegalDoc {
           h: "8. Cookie и локальное хранилище",
           p: [
             "Мы сохраняем технически необходимую информацию в локальном хранилище вашего браузера, например ваш выбор по cookie, а также видели ли вы уже окно чата или закрыли ли уведомление о бесплатном аудите.",
-            "При первом посещении баннер запрашивает ваше согласие. Инструменты статистики (раздел 9) и внешние медиа (раздел 10) загружаются только после вашего согласия (ст. 6(1)(a) GDPR). Вы можете изменить или отозвать свой выбор в любое время по ссылке «Настройки cookie» внизу страницы.",
+            "При первом посещении баннер запрашивает ваше согласие. Инструменты статистики и маркетинга (раздел 9) и внешние медиа (раздел 10) загружаются только после вашего согласия (ст. 6(1)(a) GDPR). Вы можете изменить или отозвать свой выбор в любое время по ссылке «Настройки cookie» внизу страницы.",
           ],
         },
         {
-          h: "9. Google Tag Manager и Google Analytics 4",
+          h: "9. Google Tag Manager, Google Analytics 4, Google Ads и Meta Pixel",
           p: [
             `Мы используем Google Tag Manager для управления инструментами аналитики и Google Analytics 4 для статистического анализа использования сайта. Поставщик — ${G}.`,
             "Google Analytics обрабатывает, в частности, просмотренные страницы, время на сайте, приблизительное местоположение, сведения об устройстве и браузере, а также действия, например нажатия на кнопки связи. IP-адреса сокращаются на территории ЕС. Возможна передача данных в США; Google сертифицирована в рамках EU-US Data Privacy Framework.",
             "Обработка происходит только с вашего согласия (ст. 6(1)(a) GDPR). Данные удаляются по истечении срока хранения, установленного в Google Analytics (не более 14 месяцев).",
+            `Только если вы даёте согласие в категории «Маркетинг», мы дополнительно используем Meta Pixel (${M}) и измерение конверсий Google Ads (${G}). Так мы видим, пришёл ли визит из нашей рекламы в Instagram, Facebook или Google и привёл ли он к заявке, и можем снова показывать рекламу посетителям сайта. При этом устанавливаются cookie (например, _fbp, _gcl), а ваш IP-адрес, данные браузера и просмотренные страницы передаются Meta или Google.`,
+            "Если вы отправляете форму после согласия на маркетинг, мы дополнительно передаём Meta с сервера (Conversions API) ваш e-mail, телефон и имя — исключительно в виде хешей SHA-256, чтобы сопоставить заявку с нужным объявлением. Meta и Google сертифицированы в рамках EU-US Data Privacy Framework. Правовое основание — ваше согласие (ст. 6(1)(a) GDPR), которое можно отозвать в любое время через «Настройки cookie».",
           ],
         },
         {
@@ -494,15 +498,17 @@ export function getPrivacy(locale: Locale, b: Brand): LegalDoc {
           h: "8. Cookies and local storage",
           p: [
             "We store technically necessary information in your browser's local storage, e.g. your cookie choice, whether you have already seen the chat window or closed the free-audit notice.",
-            "On your first visit, a banner asks for your consent. Statistics tools (section 9) and external media (section 10) are only loaded once you agree (Art. 6(1)(a) GDPR). You can change or withdraw your choice at any time via the “Cookie settings” link at the bottom of the page.",
+            "On your first visit, a banner asks for your consent. Statistics and marketing tools (section 9) and external media (section 10) are only loaded once you agree (Art. 6(1)(a) GDPR). You can change or withdraw your choice at any time via the “Cookie settings” link at the bottom of the page.",
           ],
         },
         {
-          h: "9. Google Tag Manager and Google Analytics 4",
+          h: "9. Google Tag Manager, Google Analytics 4, Google Ads and Meta Pixel",
           p: [
             `We use Google Tag Manager to manage analytics tools and Google Analytics 4 to analyse website usage statistically. The provider is ${G}.`,
             "Google Analytics processes, among other things, pages viewed, time on site, approximate location, device and browser information, and interactions such as clicks on contact buttons. IP addresses are truncated in the EU. Transfers to the USA are possible; Google is certified under the EU-US Data Privacy Framework.",
             "Processing takes place only with your consent (Art. 6(1)(a) GDPR). Data is deleted when the retention period set in Google Analytics expires (no more than 14 months).",
+            `Only if you consent to the “Marketing” category do we also use the Meta Pixel (${M}) and Google Ads conversion measurement (${G}). This lets us measure whether a visit came from one of our ads on Instagram, Facebook or Google and led to an enquiry, and show ads again to people who have visited our website. Cookies (e.g. _fbp, _gcl) are set and your IP address, browser information and the pages you visit are transmitted to Meta or Google.`,
+            "If you submit a form after giving marketing consent, we additionally send your email address, phone number and name to Meta server-side (Conversions API), exclusively as SHA-256 hashes, so the enquiry can be attributed to the right ad. Meta and Google are certified under the EU-US Data Privacy Framework. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time via “Cookie settings”.",
           ],
         },
         {
@@ -601,6 +607,7 @@ export function getPrivacy(locale: Locale, b: Brand): LegalDoc {
         p: [
           "Çerez tercihiniz ve sohbet penceresini görüp görmediğiniz gibi teknik olarak gerekli bilgileri tarayıcınızın yerel depolamasında tutarız. İstatistik araçları ve harici medya yalnızca ilk ziyaretteki banner üzerinden verdiğiniz açık rızayla yüklenir; tercihinizi sayfanın altındaki “Çerez ayarları” bağlantısından istediğiniz zaman değiştirebilirsiniz.",
           "Site kullanımını istatistiksel olarak ölçmek için Google Tag Manager ve Google Analytics 4 (Google Ireland Limited) kullanırız. İletişim sayfasındaki harita, onay vermeniz veya “Haritayı yükle”ye tıklamanız hâlinde Google Maps üzerinden yüklenir ve bu sırada IP adresiniz Google'a iletilir. Yazı tipleri kendi sunucumuzdan yüklenir.",
+          "Yalnızca banner'da “Pazarlama” kategorisine onay verirseniz Meta Pixel (Meta Platforms Ireland Limited) ve Google Ads dönüşüm ölçümü yüklenir. Böylece ziyaretin reklamlarımızdan gelip gelmediğini ve talebe dönüşüp dönüşmediğini ölçer, sitemizi ziyaret edenlere yeniden reklam gösterebiliriz. Pazarlama onayıyla form gönderirseniz e-posta, telefon ve adınız yalnızca SHA-256 ile özetlenmiş (hash) hâlde sunucumuzdan Meta'ya (Conversions API) iletilir.",
         ],
       },
       {
